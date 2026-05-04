@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Информатика 8 класс — 18 вариантов</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --text:#151923; --muted:#667085; --line:#e5e7eb;
+    --accent:#2563eb; --accent2:#0f766e; --soft:#eef4ff; --ok:#067647; --bad:#b42318;
+    --warn:#b54708; --code:#f3f6fb; --answer:#e9f8f8; --yellow:#fff4bc;
+    --radius:18px; --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#edf4ff 0%,var(--bg) 280px);color:var(--text);line-height:1.5}
+  header{max-width:1180px;margin:0 auto;padding:28px 18px 12px}
+  .hero{background:rgba(255,255,255,.86);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:26px;padding:24px;display:grid;gap:16px;grid-template-columns:1fr auto;align-items:end}
+  h1{margin:0 0 8px;font-size:clamp(25px,4vw,44px);line-height:1.08;letter-spacing:-.04em}.lead{margin:0;color:var(--muted);max-width:780px}.badge{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:#1d4ed8;border:1px solid #dbeafe;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;margin-bottom:10px}.panel{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.btn,select,input[type="text"],textarea{font:inherit}.btn{border:0;background:var(--accent);color:white;padding:11px 15px;border-radius:13px;font-weight:750;cursor:pointer;box-shadow:0 7px 18px rgba(37,99,235,.18)}.btn.secondary{background:#fff;color:#1f2937;border:1px solid var(--line);box-shadow:none}.btn.green{background:var(--accent2)}.btn.danger{background:#b42318}.btn:active{transform:translateY(1px)}select,input[type="text"]{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--text)}.layout{max-width:1180px;margin:0 auto;padding:14px 18px 44px;display:grid;grid-template-columns:280px 1fr;gap:16px}.side{position:sticky;top:12px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}.side h3{margin:0 0 10px;font-size:16px}.select-row{display:grid;gap:8px;margin-bottom:14px}.timer{font-size:30px;font-weight:850;letter-spacing:-.04em;padding:14px;border-radius:16px;background:#0f172a;color:white;text-align:center}.mini{font-size:13px;color:var(--muted);margin-top:8px}.progress{height:10px;background:#eef2f7;border-radius:999px;overflow:hidden;margin:12px 0}.bar{height:100%;background:var(--accent);width:0%;transition:.25s}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nav a{text-decoration:none;color:#344054;border:1px solid var(--line);border-radius:10px;padding:8px 0;text-align:center;background:#fff;font-weight:700}.nav a.done{background:#ecfdf3;color:#067647;border-color:#abefc6}.main{display:grid;gap:14px}.task{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;scroll-margin-top:16px}.task-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.task-title{font-size:18px;font-weight:850}.score-pill{font-size:12px;font-weight:800;color:#475467;background:#f2f4f7;padding:6px 10px;border-radius:999px;white-space:nowrap}.q{margin:10px 0 14px}.answer-zone{background:var(--answer);border:1px solid #cceeee;border-radius:14px;padding:12px;margin-top:12px}.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}.option:hover{background:#f3f6fb}.code{font-family:"Cascadia Code","Consolas",monospace;background:var(--code);border:1px solid #d9e0ea;border-radius:14px;padding:14px;overflow:auto;white-space:pre}.note{background:var(--yellow);border:1px solid #f3d56b;border-radius:14px;padding:12px}.truth{border-collapse:collapse;width:100%;max-width:720px;margin:10px 0}.truth th,.truth td{border:1px solid #cbd5e1;padding:8px;text-align:center}.truth th{background:#eef2ff}.truth td:last-child,.truth th:last-child{font-weight:800;background:#f8fafc}.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{display:none;border-radius:18px;padding:18px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}.result.show{display:block}.result.good{border-color:#abefc6;background:#f6fef9}.result.bad{border-color:#fecdc9;background:#fffbfa}.feedback{margin-top:10px;font-size:14px}.correct{color:var(--ok);font-weight:800}.wrong{color:var(--bad);font-weight:800}.answer-key{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;color:#344054}.answer-key.show{display:block}.inline-select{min-width:190px;margin:3px}.small{font-size:13px;color:var(--muted)}.report-table{width:100%;border-collapse:collapse;margin-top:12px}.report-table th,.report-table td{border:1px solid var(--line);padding:8px;text-align:left}.report-table th{background:#f8fafc}.program-box{display:grid;grid-template-columns:1fr;gap:10px}.hidden{display:none!important}
+  @media(max-width:880px){.hero{grid-template-columns:1fr}.panel{justify-content:flex-start}.layout{grid-template-columns:1fr}.side{position:relative;top:auto}.nav{grid-template-columns:repeat(6,1fr)}.grid-two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <section class="hero">
+    <div>
+      <div class="badge">8 класс · информатика · углублённый уровень</div>
+      <h1>Тренировочная проверочная работа — 18 вариантов</h1>
+      <p class="lead">Каждый вариант содержит 11 заданий: задания 1–9 оцениваются по 1 баллу, задания 10–11 — по 3 балла. Максимум — 15 баллов. Все задания сделаны по смыслу и формату исходных материалов.</p>
+    </div>
+    <div class="panel">
+      <button class="btn green" id="checkBtn">Проверить</button>
+      <button class="btn secondary" id="printBtn">Печать</button>
+      <button class="btn secondary" id="resetBtn">Сброс</button>
+    </div>
+  </section>
+</header>
+<div class="layout">
+  <aside class="side">
+    <h3>Настройки</h3>
+    <div class="select-row">
+      <label for="variantSelect" class="small">Вариант</label>
+      <select id="variantSelect"></select>
+    </div>
+    <div class="timer" id="timer">60:00</div>
+    <div class="mini">Таймер можно использовать для тренировки. Ответы сохраняются в браузере.</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="mini" id="progressText">Заполнено: 0 из 13 полей</div>
+    <div class="nav" id="nav"></div>
+    <div style="display:grid;gap:8px;margin-top:14px">
+      <button class="btn secondary" id="toggleKeysBtn">Показать эталоны</button>
+      <button class="btn secondary" id="saveBtn">Сохранить ответы</button>
+    </div>
+  </aside>
+  <main class="main">
+    <section id="result" class="result"></section>
+    <section id="tasks"></section>
+  </main>
+</div>
+<script>
+const VARIANTS = [{"id":1,"tasks":[{"n":60,"base":8,"answer":"74"},{"L":39,"R":47,"options":["101111","110001","100110","101011"],"answer":"101011"},{"expr":"10111₂ − 10₈ + B₁₆","answer":"26"},{"a":"1001011","b":"10110","answer":"110101"},{"names":["Константин","Борис","Светлана","Вадим"],"statement":"вторая буква гласная ИЛИ НЕ (последняя буква гласная)","answer":"Светлана"},{"table":[{"a":1,"b":1,"c":0,"d":1,"e":1,"g":0,"h":0,"F":0},{"a":1,"b":1,"c":1,"d":0,"e":1,"g":1,"h":1,"F":1},{"a":1,"b":1,"c":1,"d":0,"e":1,"g":1,"h":0,"F":1}],"options":["(a ∧ ¬b) ∨ c","(a ∨ ¬d) ∧ (b ∨ c)","(a ∨ g) ∧ (¬b ∨ h)","¬(a ∧ b) ∧ c"],"answer":"(a ∧ ¬b) ∨ c"},{"k":3,"start":5,"seq":"12121","target":17,"answer":"4"},{"A":3,"B":10,"pairs":[[13,6],[12,8],[0,0],[7,16],[3,9],[5,5],[11,3],[10,10],[4,10]],"ask":"NO","answer":"7"},{"k":3,"m1":[1,2],"m2":[2,-1],"m3":[3,-2],"options":["Сместиться на (12, 1)","Сместиться на (-12, -1)","Сместиться на (12, 3)","Сместиться на (13, 1)"],"answer":"Сместиться на (12, 1)"},{"desc":"Робот находится справа от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль правой стороны стены, затем снизу и вдоль левой стороны.","conditions":["слева стена","сверху стена","справа стена"],"moves":["вниз","влево","вверх"]},{"N":248,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":2,"tasks":[{"n":70,"base":8,"answer":"106"},{"L":43,"R":53,"options":["110111","101010","110101","110000"],"answer":"110000"},{"expr":"11010₂ + 11₈ + C₁₆","answer":"47"},{"a":"1010000","b":"11000","answer":"111000"},{"names":["Евгений","Иван","Елена","Матвей"],"statement":"первая буква гласная ИЛИ последняя буква гласная","answer":"Матвей"},{"table":[{"a":0,"b":1,"c":1,"d":1,"e":0,"g":1,"h":1,"F":1},{"a":1,"b":0,"c":1,"d":0,"e":0,"g":0,"h":1,"F":0},{"a":1,"b":1,"c":1,"d":1,"e":1,"g":0,"h":1,"F":1}],"options":["(a ∨ g) ∧ (¬b ∨ h)","¬a ∨ (b ∧ d)","(¬c ∧ d) ∨ g","(a ∨ ¬d) ∧ (b ∨ c)"],"answer":"¬a ∨ (b ∧ d)"},{"k":5,"start":6,"seq":"21212","target":600,"answer":"5"},{"A":4,"B":11,"pairs":[[1,17],[6,13],[14,2],[10,10],[4,10],[11,3],[15,14],[12,8],[7,16]],"ask":"NO","answer":"5"},{"k":4,"m1":[2,-1],"m2":[0,3],"m3":[-1,2],"options":["Сместиться на (8, 10)","Сместиться на (7, 12)","Сместиться на (7, 10)","Сместиться на (-7, -10)"],"answer":"Сместиться на (7, 10)"},{"desc":"Робот находится слева от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль левой стороны стены, затем снизу и вдоль правой стороны.","conditions":["справа стена","сверху стена","слева стена"],"moves":["вниз","вправо","вверх"]},{"N":357,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":3,"tasks":[{"n":80,"base":8,"answer":"120"},{"L":47,"R":59,"options":["101110","111101","111011","110101"],"answer":"110101"},{"expr":"D₁₆ + 11101₂ − 12₈","answer":"32"},{"a":"1010101","b":"11010","answer":"111011"},{"names":["Светлана","Прохор","Оксана","Ксения"],"statement":"НЕ (первая буква гласная) ИЛИ последняя буква согласная","answer":"Оксана"},{"table":[{"a":0,"b":0,"c":1,"d":0,"e":0,"g":0,"h":0,"F":0},{"a":0,"b":0,"c":0,"d":1,"e":0,"g":0,"h":0,"F":0},{"a":0,"b":1,"c":0,"d":1,"e":1,"g":1,"h":1,"F":1}],"options":["¬a ∧ (b ∨ c)","(a ∨ e) ∧ ¬h","(a ∨ b) ∧ ¬c","¬a ∨ (b ∧ d)"],"answer":"(a ∨ b) ∧ ¬c"},{"k":2,"start":7,"seq":"11221","target":106,"answer":"6"},{"A":5,"B":12,"pairs":[[6,13],[10,10],[14,2],[9,11],[4,10],[3,9],[13,6],[15,14],[5,5]],"ask":"NO","answer":"5"},{"k":5,"m1":[-1,2],"m2":[3,0],"m3":[2,-3],"options":["Сместиться на (-12, -7)","Сместиться на (12, 9)","Сместиться на (12, 7)","Сместиться на (13, 7)"],"answer":"Сместиться на (12, 7)"},{"desc":"Робот находится ниже левого конца горизонтальной стены неизвестной длины. Нужно закрасить клетки снизу от стены, затем справа и сверху от стены.","conditions":["сверху стена","слева стена","снизу стена"],"moves":["вправо","вверх","влево"]},{"N":906,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":4,"tasks":[{"n":90,"base":8,"answer":"132"},{"L":51,"R":61,"options":["110010","111111","111101","110110"],"answer":"110110"},{"expr":"100000₂ − 13₈ + E₁₆","answer":"35"},{"a":"1011010","b":"11100","answer":"111110"},{"names":["Юлия","Андрей","София","Евгений"],"statement":"последняя буква согласная ИЛИ первая буква гласная","answer":"София"},{"table":[{"a":0,"b":0,"c":0,"d":1,"e":0,"g":1,"h":1,"F":1},{"a":1,"b":0,"c":1,"d":0,"e":1,"g":0,"h":0,"F":1},{"a":0,"b":1,"c":0,"d":1,"e":1,"g":0,"h":1,"F":0}],"options":["(a ⊕ b) ∨ d","(¬a ∨ c) ∧ (b ∨ ¬d)","¬(a ∧ b) ∧ c","(a ∧ c) ∨ (¬b ∧ d)"],"answer":"(a ∧ c) ∨ (¬b ∧ d)"},{"k":4,"start":8,"seq":"22112","target":2688,"answer":"7"},{"A":6,"B":13,"pairs":[[10,10],[18,4],[15,14],[0,0],[8,7],[4,10],[11,3],[-1,15],[3,9]],"ask":"NO","answer":"4"},{"k":2,"m1":[4,-2],"m2":[-1,1],"m3":[0,5],"options":["Сместиться на (7, 3)","Сместиться на (-6, -3)","Сместиться на (6, 5)","Сместиться на (6, 3)"],"answer":"Сместиться на (6, 3)"},{"desc":"Робот находится выше левого конца горизонтальной стены неизвестной длины. Нужно закрасить клетки сверху от стены, затем справа и снизу от стены.","conditions":["снизу стена","слева стена","сверху стена"],"moves":["вправо","вниз","влево"]},{"N":1207,"answerA":"5","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":5,"tasks":[{"n":85,"base":8,"answer":"125"},{"L":55,"R":62,"options":["110110","111110","111011","1000000"],"answer":"111011"},{"expr":"100011₂ + 14₈ + F₁₆","answer":"62"},{"a":"1011111","b":"11110","answer":"1000001"},{"names":["Кирилл","Егор","Анна","Никита"],"statement":"первая буква гласная ИЛИ НЕ (последняя буква гласная)","answer":"Никита"},{"table":[{"a":0,"b":1,"c":1,"d":1,"e":0,"g":0,"h":0,"F":1},{"a":1,"b":0,"c":1,"d":0,"e":1,"g":0,"h":1,"F":0},{"a":1,"b":0,"c":1,"d":1,"e":0,"g":1,"h":0,"F":0}],"options":["¬a ∧ (b ∨ c)","(a ∨ e) ∧ ¬h","(a ∨ g) ∧ (¬b ∨ h)","(a ∧ ¬b) ∨ c"],"answer":"¬a ∧ (b ∨ c)"},{"k":1,"start":9,"seq":"12112","target":496,"answer":"8"},{"A":7,"B":9,"pairs":[[4,10],[1,17],[5,5],[14,2],[15,14],[0,0],[18,4],[6,13],[12,8]],"ask":"NO","answer":"3"},{"k":3,"m1":[-2,3],"m2":[1,-1],"m3":[4,0],"options":["Сместиться на (1, 6)","Сместиться на (2, 6)","Сместиться на (1, 8)","Сместиться на (-1, -6)"],"answer":"Сместиться на (1, 6)"},{"desc":"Робот находится справа от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль правой стороны стены, затем снизу и вдоль левой стороны.","conditions":["слева стена","сверху стена","справа стена"],"moves":["вниз","влево","вверх"]},{"N":5408,"answerA":"5","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":6,"tasks":[{"n":95,"base":8,"answer":"137"},{"L":59,"R":68,"options":["111010","1000100","1000000","1000110"],"answer":"1000000"},{"expr":"10₁₆ + 100110₂ − 7₈","answer":"47"},{"a":"1100100","b":"100000","answer":"1000100"},{"names":["Егор","Дмитрий","Зоя","Алина"],"statement":"последняя буква гласная ИЛИ НЕ (первая буква гласная)","answer":"Егор"},{"table":[{"a":0,"b":1,"c":0,"d":1,"e":0,"g":0,"h":1,"F":0},{"a":0,"b":1,"c":0,"d":0,"e":1,"g":0,"h":0,"F":1},{"a":1,"b":1,"c":0,"d":0,"e":1,"g":0,"h":1,"F":1}],"options":["¬(a ∧ b) ∧ c","(a ∨ g) ∧ (¬b ∨ h)","(a ∨ ¬d) ∧ (b ∨ c)","(a ∨ e) ∧ ¬h"],"answer":"(a ∨ ¬d) ∧ (b ∨ c)"},{"k":3,"start":10,"seq":"21121","target":753,"answer":"9"},{"A":2,"B":10,"pairs":[[2,12],[10,10],[7,16],[13,6],[14,2],[15,14],[4,10],[18,4],[0,0]],"ask":"NO","answer":"5"},{"k":4,"m1":[1,1],"m2":[2,-3],"m3":[-2,4],"options":["Сместиться на (10, -4)","Сместиться на (-10, 4)","Сместиться на (10, -2)","Сместиться на (11, -4)"],"answer":"Сместиться на (10, -4)"},{"desc":"Робот находится слева от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль левой стороны стены, затем снизу и вдоль правой стороны.","conditions":["справа стена","сверху стена","слева стена"],"moves":["вниз","вправо","вверх"]},{"N":731,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":7,"tasks":[{"n":105,"base":8,"answer":"151"},{"L":63,"R":74,"options":["1001100","1000101","1001010","111110"],"answer":"1000101"},{"expr":"101001₂ − 10₈ + 11₁₆","answer":"50"},{"a":"1101001","b":"100010","answer":"1000111"},{"names":["Алёна","София","Руслан","Лада"],"statement":"вторая буква гласная ИЛИ НЕ (последняя буква гласная)","answer":"Алёна"},{"table":[{"a":0,"b":1,"c":0,"d":1,"e":1,"g":1,"h":0,"F":0},{"a":1,"b":1,"c":0,"d":0,"e":1,"g":0,"h":1,"F":0},{"a":0,"b":1,"c":1,"d":1,"e":0,"g":1,"h":0,"F":1}],"options":["(a ∨ ¬d) ∧ (b ∨ c)","(a ∧ c) ∨ (¬b ∧ d)","¬(a ∧ b) ∧ c","(¬a ∨ c) ∧ (b ∨ ¬d)"],"answer":"¬(a ∧ b) ∧ c"},{"k":5,"start":11,"seq":"12211","target":44,"answer":"3"},{"A":3,"B":11,"pairs":[[3,9],[8,7],[4,10],[7,16],[0,0],[10,10],[2,12],[-5,9],[14,2]],"ask":"NO","answer":"5"},{"k":5,"m1":[0,2],"m2":[2,-1],"m3":[-3,1],"options":["Сместиться на (7, 8)","Сместиться на (7, 6)","Сместиться на (8, 6)","Сместиться на (-7, -6)"],"answer":"Сместиться на (7, 6)"},{"desc":"Робот находится ниже левого конца горизонтальной стены неизвестной длины. Нужно закрасить клетки снизу от стены, затем справа и сверху от стены.","conditions":["сверху стена","слева стена","снизу стена"],"moves":["вправо","вверх","влево"]},{"N":8642,"answerA":"5","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":8,"tasks":[{"n":115,"base":8,"answer":"163"},{"L":67,"R":76,"options":["1000110","1001110","1001100","1000010"],"answer":"1000110"},{"expr":"101100₂ + 11₈ + 12₁₆","answer":"71"},{"a":"1101110","b":"100100","answer":"1001010"},{"names":["Лилия","Зоя","Максим","Дарья"],"statement":"первая буква гласная ИЛИ последняя буква гласная","answer":"Максим"},{"table":[{"a":0,"b":0,"c":0,"d":0,"e":0,"g":1,"h":0,"F":0},{"a":0,"b":1,"c":1,"d":1,"e":1,"g":0,"h":1,"F":1},{"a":1,"b":1,"c":0,"d":1,"e":1,"g":1,"h":0,"F":1}],"options":["(a ⊕ b) ∨ d","(a ∨ ¬d) ∧ (b ∨ c)","¬(a ∧ b) ∧ c","(¬a ∨ c) ∧ (b ∨ ¬d)"],"answer":"(a ⊕ b) ∨ d"},{"k":2,"start":12,"seq":"21221","target":734,"answer":"4"},{"A":4,"B":12,"pairs":[[18,4],[4,10],[16,1],[13,6],[1,17],[6,13],[0,0],[9,11],[12,8]],"ask":"NO","answer":"6"},{"k":3,"m1":[3,0],"m2":[-1,2],"m3":[2,-4],"options":["Сместиться на (9, 2)","Сместиться на (-8, -2)","Сместиться на (8, 4)","Сместиться на (8, 2)"],"answer":"Сместиться на (8, 2)"},{"desc":"Робот находится выше левого конца горизонтальной стены неизвестной длины. Нужно закрасить клетки сверху от стены, затем справа и снизу от стены.","conditions":["снизу стена","слева стена","сверху стена"],"moves":["вправо","вниз","влево"]},{"N":109,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":9,"tasks":[{"n":125,"base":8,"answer":"175"},{"L":71,"R":82,"options":["1000110","1001011","1010100","1010010"],"answer":"1001011"},{"expr":"13₁₆ + 101111₂ − 12₈","answer":"56"},{"a":"1110011","b":"100110","answer":"1001101"},{"names":["Эмма","Степан","Леонид","Прохор"],"statement":"НЕ (первая буква гласная) ИЛИ последняя буква согласная","answer":"Эмма"},{"table":[{"a":1,"b":1,"c":1,"d":0,"e":1,"g":0,"h":1,"F":1},{"a":1,"b":0,"c":1,"d":1,"e":1,"g":0,"h":1,"F":0},{"a":0,"b":1,"c":0,"d":1,"e":1,"g":1,"h":0,"F":0}],"options":["¬(a ∧ b) ∧ c","(a ∨ e) ∧ ¬h","(a ∧ ¬b) ∨ c","(a ∧ b) ∨ (c ∧ ¬d)"],"answer":"(a ∧ b) ∨ (c ∧ ¬d)"},{"k":4,"start":13,"seq":"11212","target":105,"answer":"5"},{"A":5,"B":13,"pairs":[[18,4],[6,13],[-5,9],[2,12],[-1,15],[1,17],[10,10],[15,14],[12,8]],"ask":"NO","answer":"4"},{"k":4,"m1":[-1,-2],"m2":[3,1],"m3":[1,3],"options":["Сместиться на (9, -1)","Сместиться на (9, 1)","Сместиться на (10, -1)","Сместиться на (-9, 1)"],"answer":"Сместиться на (9, -1)"},{"desc":"Робот находится справа от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль правой стороны стены, затем снизу и вдоль левой стороны.","conditions":["слева стена","сверху стена","справа стена"],"moves":["вниз","влево","вверх"]},{"N":999,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":10,"tasks":[{"n":120,"base":8,"answer":"170"},{"L":75,"R":83,"options":["1010000","1010011","1010101","1001010"],"answer":"1010000"},{"expr":"110010₂ − 13₈ + 14₁₆","answer":"59"},{"a":"1111000","b":"101000","answer":"1010000"},{"names":["Иван","Лилия","Егор","Фёдор"],"statement":"последняя буква согласная ИЛИ первая буква гласная","answer":"Лилия"},{"table":[{"a":1,"b":1,"c":1,"d":1,"e":1,"g":1,"h":0,"F":1},{"a":1,"b":1,"c":0,"d":0,"e":0,"g":1,"h":0,"F":0},{"a":0,"b":1,"c":0,"d":1,"e":0,"g":1,"h":1,"F":1}],"options":["(a ∧ c) ∨ (¬b ∧ d)","(¬c ∧ d) ∨ g","(a ∨ b) ∧ ¬c","(¬a ∨ c) ∧ (b ∨ ¬d)"],"answer":"(¬a ∨ c) ∧ (b ∨ ¬d)"},{"k":1,"start":14,"seq":"22121","target":3017,"answer":"6"},{"A":6,"B":9,"pairs":[[6,13],[11,3],[4,10],[1,17],[0,0],[18,4],[14,2],[-5,9],[5,5]],"ask":"NO","answer":"3"},{"k":2,"m1":[5,1],"m2":[-2,-3],"m3":[-1,4],"options":["Сместиться на (5, 2)","Сместиться на (-5, 0)","Сместиться на (5, 0)","Сместиться на (6, 0)"],"answer":"Сместиться на (5, 0)"},{"desc":"Робот находится слева от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль левой стороны стены, затем снизу и вдоль правой стороны.","conditions":["справа стена","сверху стена","слева стена"],"moves":["вниз","вправо","вверх"]},{"N":4506,"answerA":"5","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":11,"tasks":[{"n":130,"base":8,"answer":"202"},{"L":79,"R":89,"options":["1011001","1010101","1011011","1001110"],"answer":"1010101"},{"expr":"110101₂ + 14₈ + 15₁₆","answer":"86"},{"a":"1111101","b":"101010","answer":"1010011"},{"names":["Зоя","Кирилл","Пётр","Дмитрий"],"statement":"первая буква гласная ИЛИ НЕ (последняя буква гласная)","answer":"Зоя"},{"table":[{"a":1,"b":1,"c":0,"d":0,"e":1,"g":0,"h":1,"F":1},{"a":1,"b":1,"c":0,"d":0,"e":0,"g":1,"h":0,"F":0},{"a":1,"b":1,"c":1,"d":0,"e":1,"g":1,"h":1,"F":1}],"options":["(a ∧ b) ∨ (c ∧ ¬d)","(e ∧ ¬g) ∨ h","(a ∨ b) ∧ ¬c","(a ∧ c) ∨ (¬b ∧ d)"],"answer":"(e ∧ ¬g) ∨ h"},{"k":3,"start":15,"seq":"12122","target":3969,"answer":"7"},{"A":7,"B":10,"pairs":[[14,2],[4,10],[2,12],[12,8],[-1,15],[13,6],[-5,9],[1,17],[3,9]],"ask":"NO","answer":"3"},{"k":3,"m1":[2,-2],"m2":[1,4],"m3":[-3,-1],"options":["Сместиться на (7, 5)","Сместиться на (6, 5)","Сместиться на (6, 7)","Сместиться на (-6, -5)"],"answer":"Сместиться на (6, 5)"},{"desc":"Робот находится ниже левого конца горизонтальной стены неизвестной длины. Нужно закрасить клетки снизу от стены, затем справа и сверху от стены.","conditions":["сверху стена","слева стена","снизу стена"],"moves":["вправо","вверх","влево"]},{"N":321,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":12,"tasks":[{"n":140,"base":8,"answer":"214"},{"L":83,"R":91,"options":["1011101","1011011","1010010","1010110"],"answer":"1010110"},{"expr":"A₁₆ + 111000₂ − 7₈","answer":"59"},{"a":"10000010","b":"101100","answer":"1010110"},{"names":["Прохор","Дмитрий","Олег","Марина"],"statement":"последняя буква гласная ИЛИ НЕ (первая буква гласная)","answer":"Олег"},{"table":[{"a":0,"b":1,"c":1,"d":0,"e":0,"g":1,"h":1,"F":0},{"a":1,"b":1,"c":1,"d":0,"e":0,"g":0,"h":1,"F":0},{"a":1,"b":1,"c":1,"d":1,"e":1,"g":1,"h":0,"F":1}],"options":["(a ∧ c) ∨ (¬b ∧ d)","(a ∨ e) ∧ ¬h","(a ∨ b) ∧ ¬c","(e ∧ ¬g) ∨ h"],"answer":"(a ∨ e) ∧ ¬h"},{"k":5,"start":16,"seq":"21112","target":904,"answer":"8"},{"A":2,"B":11,"pairs":[[15,14],[18,4],[9,11],[6,13],[16,1],[1,17],[4,10],[2,12],[10,10]],"ask":"NO","answer":"5"},{"k":5,"m1":[-2,1],"m2":[4,-1],"m3":[1,2],"options":["Сместиться на (12, 2)","Сместиться на (11, 4)","Сместиться на (11, 2)","Сместиться на (-11, -2)"],"answer":"Сместиться на (11, 2)"},{"desc":"Робот находится выше левого конца горизонтальной стены неизвестной длины. Нужно закрасить клетки сверху от стены, затем справа и снизу от стены.","conditions":["снизу стена","слева стена","сверху стена"],"moves":["вправо","вниз","влево"]},{"N":7005,"answerA":"5","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":13,"tasks":[{"n":150,"base":8,"answer":"226"},{"L":87,"R":97,"options":["1100001","1010110","1011011","1100011"],"answer":"1011011"},{"expr":"111011₂ − 10₈ + B₁₆","answer":"62"},{"a":"10000111","b":"101110","answer":"1011001"},{"names":["Андрей","Пётр","Филипп","Ульяна"],"statement":"вторая буква гласная ИЛИ НЕ (последняя буква гласная)","answer":"Ульяна"},{"table":[{"a":0,"b":0,"c":0,"d":1,"e":1,"g":1,"h":1,"F":1},{"a":0,"b":1,"c":1,"d":0,"e":0,"g":0,"h":1,"F":0},{"a":1,"b":1,"c":1,"d":1,"e":0,"g":0,"h":0,"F":0}],"options":["¬(a ∧ b) ∧ c","(¬c ∧ d) ∨ g","(c ⊕ e) ∧ (a ∨ d)","(a ∨ ¬d) ∧ (b ∨ c)"],"answer":"(¬c ∧ d) ∨ g"},{"k":2,"start":17,"seq":"12212","target":10917,"answer":"9"},{"A":3,"B":12,"pairs":[[8,7],[5,5],[10,10],[-5,9],[1,17],[2,12],[14,2],[13,6],[11,3]],"ask":"NO","answer":"6"},{"k":4,"m1":[0,-3],"m2":[2,5],"m3":[3,-2],"options":["Сместиться на (12, 6)","Сместиться на (11, 8)","Сместиться на (11, 6)","Сместиться на (-11, -6)"],"answer":"Сместиться на (11, 6)"},{"desc":"Робот находится справа от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль правой стороны стены, затем снизу и вдоль левой стороны.","conditions":["слева стена","сверху стена","справа стена"],"moves":["вниз","влево","вверх"]},{"N":812,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":14,"tasks":[{"n":160,"base":8,"answer":"240"},{"L":91,"R":103,"options":["1100000","1011010","1101001","1100111"],"answer":"1100000"},{"expr":"111110₂ + 11₈ + C₁₆","answer":"83"},{"a":"10001100","b":"110000","answer":"1011100"},{"names":["Алиса","Лилия","Кирилл","Ксения"],"statement":"первая буква гласная ИЛИ последняя буква гласная","answer":"Кирилл"},{"table":[{"a":1,"b":0,"c":0,"d":0,"e":0,"g":1,"h":0,"F":1},{"a":1,"b":0,"c":1,"d":1,"e":1,"g":1,"h":0,"F":0},{"a":0,"b":0,"c":0,"d":1,"e":1,"g":0,"h":1,"F":0}],"options":["(¬c ∧ d) ∨ g","(b ∧ h) ∨ ¬e","(a ∧ ¬b) ∨ c","(a ∧ b) ∨ (c ∧ ¬d)"],"answer":"(b ∧ h) ∨ ¬e"},{"k":4,"start":18,"seq":"21211","target":142,"answer":"3"},{"A":4,"B":13,"pairs":[[3,9],[10,10],[4,10],[8,7],[13,6],[16,1],[9,11],[0,0],[5,5]],"ask":"NO","answer":"7"},{"k":3,"m1":[1,-4],"m2":[3,2],"m3":[-2,1],"options":["Сместиться на (11, -5)","Сместиться на (10, -3)","Сместиться на (10, -5)","Сместиться на (-10, 5)"],"answer":"Сместиться на (10, -5)"},{"desc":"Робот находится слева от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль левой стороны стены, затем снизу и вдоль правой стороны.","conditions":["справа стена","сверху стена","слева стена"],"moves":["вниз","вправо","вверх"]},{"N":6001,"answerA":"5","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":15,"tasks":[{"n":155,"base":8,"answer":"233"},{"L":95,"R":104,"options":["1011110","1101010","1101000","1100101"],"answer":"1100101"},{"expr":"D₁₆ + 1000001₂ − 12₈","answer":"68"},{"a":"10010001","b":"110010","answer":"1011111"},{"names":["Иван","Виктор","Инна","Семён"],"statement":"НЕ (первая буква гласная) ИЛИ последняя буква согласная","answer":"Инна"},{"table":[{"a":1,"b":1,"c":1,"d":1,"e":0,"g":1,"h":1,"F":1},{"a":1,"b":0,"c":1,"d":0,"e":0,"g":0,"h":0,"F":1},{"a":0,"b":1,"c":0,"d":0,"e":1,"g":0,"h":1,"F":0}],"options":["(a ∨ e) ∧ ¬h","(a ∨ g) ∧ (¬b ∨ h)","(e ∧ ¬g) ∨ h","(b ∧ h) ∨ ¬e"],"answer":"(a ∨ g) ∧ (¬b ∨ h)"},{"k":1,"start":19,"seq":"11122","target":256,"answer":"4"},{"A":5,"B":9,"pairs":[[8,7],[18,4],[15,14],[16,1],[0,0],[-5,9],[10,10],[6,13],[4,10]],"ask":"NO","answer":"3"},{"k":2,"m1":[-3,5],"m2":[4,-1],"m3":[5,-3],"options":["Сместиться на (-7, -5)","Сместиться на (7, 5)","Сместиться на (7, 7)","Сместиться на (8, 5)"],"answer":"Сместиться на (7, 5)"},{"desc":"Робот находится ниже левого конца горизонтальной стены неизвестной длины. Нужно закрасить клетки снизу от стены, затем справа и сверху от стены.","conditions":["сверху стена","слева стена","снизу стена"],"moves":["вправо","вверх","влево"]},{"N":294,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":16,"tasks":[{"n":165,"base":8,"answer":"245"},{"L":99,"R":106,"options":["1100110","1100010","1101010","1101100"],"answer":"1100110"},{"expr":"1000100₂ − 13₈ + E₁₆","answer":"71"},{"a":"10010110","b":"110100","answer":"1100010"},{"names":["Игорь","Полина","Яна","Ольга"],"statement":"последняя буква согласная ИЛИ первая буква гласная","answer":"Полина"},{"table":[{"a":1,"b":1,"c":1,"d":1,"e":0,"g":1,"h":1,"F":1},{"a":1,"b":1,"c":1,"d":1,"e":0,"g":0,"h":1,"F":1},{"a":0,"b":1,"c":0,"d":1,"e":0,"g":1,"h":1,"F":0}],"options":["¬a ∧ (b ∨ c)","(¬c ∧ d) ∨ g","(c ⊕ e) ∧ (a ∨ d)","¬a ∨ (b ∧ d)"],"answer":"(c ⊕ e) ∧ (a ∨ d)"},{"k":3,"start":20,"seq":"22211","target":2494,"answer":"5"},{"A":6,"B":10,"pairs":[[16,1],[4,10],[11,3],[18,4],[0,0],[2,12],[9,11],[13,6],[12,8]],"ask":"NO","answer":"5"},{"k":5,"m1":[1,0],"m2":[-2,3],"m3":[4,-2],"options":["Сместиться на (1, -13)","Сместиться на (-1, 15)","Сместиться на (0, 13)","Сместиться на (-1, 13)"],"answer":"Сместиться на (-1, 13)"},{"desc":"Робот находится выше левого конца горизонтальной стены неизвестной длины. Нужно закрасить клетки сверху от стены, затем справа и снизу от стены.","conditions":["снизу стена","слева стена","сверху стена"],"moves":["вправо","вниз","влево"]},{"N":1357,"answerA":"5","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":17,"tasks":[{"n":175,"base":8,"answer":"257"},{"L":103,"R":112,"options":["1101011","1110000","1110010","1100110"],"answer":"1101011"},{"expr":"1000111₂ + 14₈ + F₁₆","answer":"98"},{"a":"10011011","b":"110110","answer":"1100101"},{"names":["Зоя","Алексей","Вадим","Андрей"],"statement":"первая буква гласная ИЛИ НЕ (последняя буква гласная)","answer":"Зоя"},{"table":[{"a":1,"b":1,"c":1,"d":0,"e":1,"g":0,"h":1,"F":1},{"a":1,"b":1,"c":0,"d":0,"e":1,"g":0,"h":0,"F":0},{"a":0,"b":1,"c":0,"d":0,"e":0,"g":0,"h":0,"F":0}],"options":["(a ∧ ¬b) ∨ c","(a ∧ b) ∨ (c ∧ ¬d)","(a ⊕ b) ∨ d","¬(a ∧ b) ∧ c"],"answer":"(a ∧ ¬b) ∨ c"},{"k":5,"start":21,"seq":"12111","target":81,"answer":"6"},{"A":7,"B":11,"pairs":[[12,8],[-5,9],[15,14],[5,5],[6,13],[2,12],[16,1],[0,0],[-1,15]],"ask":"NO","answer":"2"},{"k":3,"m1":[2,3],"m2":[-4,-1],"m3":[1,5],"options":["Сместиться на (5, -11)","Сместиться на (-4, 11)","Сместиться на (-5, 11)","Сместиться на (-5, 13)"],"answer":"Сместиться на (-5, 11)"},{"desc":"Робот находится справа от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль правой стороны стены, затем снизу и вдоль левой стороны.","conditions":["слева стена","сверху стена","справа стена"],"moves":["вниз","влево","вверх"]},{"N":808,"answerA":"4","corrInit":"s = 0","corrAdd":"s = s + d"}]},{"id":18,"tasks":[{"n":185,"base":8,"answer":"271"},{"L":107,"R":118,"options":["1110110","1111000","1110000","1101010"],"answer":"1110000"},{"expr":"10₁₆ + 1001010₂ − 7₈","answer":"83"},{"a":"10100000","b":"111000","answer":"1101000"},{"names":["Кирилл","Олег","Степан","Матвей"],"statement":"последняя буква гласная ИЛИ НЕ (первая буква гласная)","answer":"Олег"},{"table":[{"a":1,"b":0,"c":0,"d":1,"e":0,"g":0,"h":1,"F":0},{"a":0,"b":0,"c":0,"d":0,"e":0,"g":0,"h":0,"F":1},{"a":1,"b":0,"c":1,"d":0,"e":0,"g":0,"h":1,"F":0}],"options":["¬a ∨ (b ∧ d)","(a ∨ ¬d) ∧ (b ∨ c)","(a ∨ e) ∧ ¬h","(a ∧ c) ∨ (¬b ∧ d)"],"answer":"¬a ∨ (b ∧ d)"},{"k":2,"start":22,"seq":"21122","target":7350,"answer":"7"},{"A":2,"B":12,"pairs":[[2,12],[14,2],[0,0],[16,1],[18,4],[13,6],[-5,9],[7,16],[6,13]],"ask":"NO","answer":"5"},{"k":4,"m1":[-2,2],"m2":[5,-2],"m3":[-1,-1],"options":["Сместиться на (12, -1)","Сместиться на (11, -1)","Сместиться на (11, 1)","Сместиться на (-11, 1)"],"answer":"Сместиться на (11, -1)"},{"desc":"Робот находится слева от верхнего конца вертикальной стены неизвестной длины. Нужно закрасить клетки вдоль левой стороны стены, затем снизу и вдоль правой стороны.","conditions":["справа стена","сверху стена","слева стена"],"moves":["вниз","вправо","вверх"]},{"N":2468,"answerA":"5","corrInit":"s = 0","corrAdd":"s = s + d"}]}];
+const CONDITIONS = ['сверху стена','снизу стена','слева стена','справа стена','сверху свободно','снизу свободно','слева свободно','справа свободно'];
+const CORR_OPTIONS = ['s = 1','s = 0','s = s + 1','s = s + d','N = N // 10','d = N % 10'];
+const STORAGE_PREFIX = 'mcko18_inf8_v1_';
+let currentVariant = 1;
+let secondsLeft = 60*60;
+let timerId = null;
+let keysVisible = false;
+
+const $ = sel => document.querySelector(sel);
+const normalize = s => String(s ?? '').trim().replace(/ё/g,'е').replace(/Ё/g,'Е').replace(/\s+/g,' ').toLowerCase();
+const normalizeCode = s => String(s ?? '').trim().replace(/\s+/g,'');
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function taskName(i){return 'Задание ' + i;}
+function key(){return STORAGE_PREFIX + currentVariant;}
+function getVariant(){return VARIANTS.find(v=>v.id===currentVariant);}
+
+function init(){
+  const sel=$('#variantSelect');
+  sel.innerHTML = VARIANTS.map(v=>`<option value="${v.id}">Вариант ${v.id}</option>`).join('');
+  sel.addEventListener('change',()=>{saveAnswers(); currentVariant=Number(sel.value); secondsLeft=60*60; render(); startTimer();});
+  $('#checkBtn').addEventListener('click', check);
+  $('#printBtn').addEventListener('click', ()=>window.print());
+  $('#resetBtn').addEventListener('click', resetAnswers);
+  $('#saveBtn').addEventListener('click', ()=>{saveAnswers(); flashProgress('Ответы сохранены');});
+  $('#toggleKeysBtn').addEventListener('click',()=>{keysVisible=!keysVisible; document.querySelectorAll('.answer-key').forEach(el=>el.classList.toggle('show',keysVisible)); $('#toggleKeysBtn').textContent=keysVisible?'Скрыть эталоны':'Показать эталоны';});
+  render(); startTimer();
+}
+function startTimer(){
+  if(timerId) clearInterval(timerId);
+  updateTimer();
+  timerId=setInterval(()=>{secondsLeft=Math.max(0,secondsLeft-1); updateTimer(); if(secondsLeft===0){clearInterval(timerId);}},1000);
+}
+function updateTimer(){
+  const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'); const s=String(secondsLeft%60).padStart(2,'0');
+  $('#timer').textContent=`${m}:${s}`;
+}
+function render(){
+  $('#result').className='result'; $('#result').innerHTML='';
+  const v=getVariant();
+  $('#variantSelect').value=currentVariant;
+  $('#nav').innerHTML = Array.from({length:11},(_,i)=>`<a href="#t${i+1}" id="nav${i+1}">${i+1}</a>`).join('');
+  const t=v.tasks;
+  let html='';
+  html += renderTask(1,1,`<p class="q">Переведите десятичное число <b>${t[0].n}</b> в восьмеричную систему счисления. Основание системы писать не нужно.</p>${textInput('q1','Ответ')}`, t[0].answer);
+  html += renderTask(2,1,`<p class="q">Какое из чисел <i>a</i>, записанных в двоичной системе, удовлетворяет условию <b>${t[1].L}<sub>10</sub> &lt; a &lt; ${t[1].R}<sub>10</sub></b>?</p>${radioOptions('q2', t[1].options)}`, t[1].answer);
+  html += renderTask(3,1,`<p class="q">Найдите значение выражения:</p><div class="note"><b>${t[2].expr}</b></div><p class="small">Ответ запишите в десятичной системе счисления. В ответе укажите только число.</p>${textInput('q3','Ответ')}`, t[2].answer);
+  html += renderTask(4,1,`<p class="q">Выполните вычитание:</p><div class="note"><b>${t[3].a}<sub>2</sub> − ${t[3].b}<sub>2</sub></b></div><p class="small">Ответ запишите в двоичной системе счисления. Основание системы писать не нужно.</p>${textInput('q4','Ответ')}`, t[3].answer);
+  html += renderTask(5,1,`<p class="q">Даны 4 имени: <b>${t[4].names.join(', ')}</b>.</p><p class="q">Для какого имени <b>ЛОЖНО</b> высказывание:</p><div class="note">${escapeHtml(t[4].statement)}</div><p class="small">Запишите в ответ это имя.</p>${textInput('q5','Ответ')}`, t[4].answer);
+  html += renderTask(6,1,`<p class="q">Дан фрагмент таблицы истинности выражения F:</p>${truthTable(t[5].table)}<p class="q">Какое выражение соответствует F?</p>${radioOptions('q6', t[5].options)}`, t[5].answer);
+  html += renderTask(7,1,`<p class="q">У исполнителя <b>Умножитель</b> две команды, которым присвоены номера:</p><div class="note"><b>1. вычти ${t[6].k}</b><br><b>2. умножь на b</b></div><p class="small">b — неизвестное натуральное число, b &gt; 2. Первая команда уменьшает число на ${t[6].k}, вторая умножает его на b.</p><p class="q">Алгоритм для исполнителя начинается с числа <b>${t[6].start}</b>. Найдите значение b, при котором после выполнения алгоритма <b>${t[6].seq}</b> будет получено число <b>${t[6].target}</b>.</p>${textInput('q7','Ответ')}`, t[6].answer);
+  html += renderTask(8,1,`<p class="q">Ниже приведена программа:</p><pre class="code">s = int(input())
+t = int(input())
+if (s &lt; ${t[7].A}) or (t &gt; ${t[7].B}):
+    print("YES")
+else:
+    print("NO")</pre><p class="q">Было проведено 9 запусков программы, при которых вводились пары значений (s; t):</p><div class="note">${t[7].pairs.map(p=>`(${p[0]}; ${p[1]})`).join(', ')}</div><p class="q">Сколько было запусков, при которых программа напечатала <b>"${t[7].ask}"</b>?</p>${textInput('q8','Ответ')}`, t[7].answer);
+  html += renderTask(9,1,`<p class="q">Исполнитель <b>Чертёжник</b> перемещается по координатной плоскости, оставляя след в виде линии. Команда <b>Сместиться на (a, b)</b> перемещает Чертёжника из точки (x, y) в точку (x + a, y + b).</p><p class="q">Чертёжнику дан алгоритм:</p><div class="note">Повтори <b>${t[8].k}</b> раз<br> Сместиться на (${t[8].m1[0]}, ${t[8].m1[1]})<br> Сместиться на (${t[8].m2[0]}, ${t[8].m2[1]})<br>Конец<br>Сместиться на (${t[8].m3[0]}, ${t[8].m3[1]})</div><p class="q">На какую одну команду можно заменить этот алгоритм, чтобы Чертёжник оказался в той же точке?</p>${radioOptions('q9', t[8].options)}`, t[8].answer);
+  html += renderTask10(t[9]);
+  html += renderTask11(t[10]);
+  $('#tasks').innerHTML=html;
+  loadAnswers();
+  document.querySelectorAll('input, select').forEach(el=>el.addEventListener('input',()=>{saveAnswers(); updateProgress();}));
+  updateProgress();
+  if(keysVisible) document.querySelectorAll('.answer-key').forEach(el=>el.classList.add('show'));
+}
+function renderTask(n,points,body,answer){
+  return `<article class="task" id="t${n}" data-task="${n}"><div class="task-head"><div class="task-title">${taskName(n)}</div><div class="score-pill">${points} балл${points===1?'':'а'}</div></div>${body}<div class="answer-key">Эталон: <b>${escapeHtml(answer)}</b></div><div class="feedback" id="fb${n}"></div></article>`;
+}
+function renderTask10(t){
+  const moves=t.moves;
+  const body=`<p class="q">Исполнитель <b>Робот</b> перемещается по клетчатому полю. Робот может выполнять команды <b>вверх</b>, <b>вниз</b>, <b>влево</b>, <b>вправо</b>, <b>закрасить</b>, а также проверять условия вида «сверху стена», «слева свободно» и т. п.</p><p class="q">${escapeHtml(t.desc)}</p><p class="q">Выберите условия для пропусков в алгоритме:</p><pre class="code">нц пока [условие 1]
+    закрасить
+    ${moves[0]}
+кц
+нц пока [условие 2]
+    закрасить
+    ${moves[1]}
+кц
+нц пока [условие 3]
+    закрасить
+    ${moves[2]}
+кц</pre><div class="answer-zone"><div>Условие 1: ${selectOptions('q10_1', CONDITIONS)}</div><div>Условие 2: ${selectOptions('q10_2', CONDITIONS)}</div><div>Условие 3: ${selectOptions('q10_3', CONDITIONS)}</div></div>`;
+  return `<article class="task" id="t10" data-task="10"><div class="task-head"><div class="task-title">Задание 10</div><div class="score-pill">3 балла</div></div>${body}<div class="answer-key">Эталон: <b>${t.conditions.join(' · ')}</b></div><div class="feedback" id="fb10"></div></article>`;
+}
+function renderTask11(t){
+  const body=`<p class="q">Программисту дали задание написать программу, которая считывает натуральное число N и выводит сумму цифр этого числа. Программа получилась неправильной:</p><pre class="code">N = int(input())
+s = 1
+while N &gt; 0:
+    d = N % 10
+    N = N // 10
+    s = s + 1
+print(s)</pre><p class="q"><b>А.</b> Запишите, что выведет эта программа при вводе числа <b>${t.N}</b>.</p>${textInput('q11a','Ответ А')}<p class="q"><b>Б.</b> Исправьте две строки программы. В первом списке выберите правильную инициализацию суммы, во втором — правильную команду накопления суммы цифр.</p><div class="answer-zone"><div>Инициализация: ${selectOptions('q11b1', CORR_OPTIONS)}</div><div>Накопление: ${selectOptions('q11b2', CORR_OPTIONS)}</div></div>`;
+  return `<article class="task" id="t11" data-task="11"><div class="task-head"><div class="task-title">Задание 11</div><div class="score-pill">3 балла</div></div>${body}<div class="answer-key">Эталон: А — <b>${t.answerA}</b>; Б — <b>${t.corrInit}</b> и <b>${t.corrAdd}</b></div><div class="feedback" id="fb11"></div></article>`;
+}
+function textInput(name,ph){return `<div class="answer-zone"><label>${ph}: <input type="text" name="${name}" autocomplete="off"></label></div>`;}
+function radioOptions(name,options){return `<div class="options">${options.map((o,i)=>`<label class="option"><input type="radio" name="${name}" value="${escapeHtml(o)}"><span>${escapeHtml(o)}</span></label>`).join('')}</div>`;}
+function selectOptions(name,options){return `<select class="inline-select" name="${name}"><option value="">— выберите —</option>${options.map(o=>`<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}</select>`;}
+function truthTable(rows){
+  const cols=['a','b','c','d','e','g','h','F'];
+  return `<table class="truth"><thead><tr>${cols.map(c=>`<th>${c==='F'?'Выражение':c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${r[c]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function collectAnswers(){
+  const data={};
+  document.querySelectorAll('#tasks input, #tasks select').forEach(el=>{
+    if(el.type==='radio'){ if(el.checked) data[el.name]=el.value; }
+    else data[el.name]=el.value;
+  });
+  return data;
+}
+function saveAnswers(){ localStorage.setItem(key(), JSON.stringify(collectAnswers())); }
+function loadAnswers(){
+  const data=JSON.parse(localStorage.getItem(key())||'{}');
+  for(const [name,value] of Object.entries(data)){
+    const els=[...document.querySelectorAll(`[name="${CSS.escape(name)}"]`)];
+    for(const el of els){ if(el.type==='radio') el.checked = el.value===value; else el.value=value; }
+  }
+}
+function resetAnswers(){
+  if(!confirm('Сбросить ответы текущего варианта?')) return;
+  localStorage.removeItem(key());
+  render();
+}
+function updateProgress(){
+  const data=collectAnswers();
+  const fields=['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10_1','q10_2','q10_3','q11a','q11b1','q11b2'];
+  let filled=fields.filter(f=>data[f] && String(data[f]).trim()).length;
+  const total=fields.length;
+  $('#bar').style.width=(filled/total*100)+'%';
+  $('#progressText').textContent=`Заполнено: ${filled} из ${total} полей`;
+  for(let i=1;i<=11;i++){
+    const names = i===10 ? ['q10_1','q10_2','q10_3'] : i===11 ? ['q11a','q11b1','q11b2'] : [`q${i}`];
+    const done = names.every(n=>data[n] && String(data[n]).trim());
+    const a=$(`#nav${i}`); if(a) a.classList.toggle('done',done);
+  }
+}
+function flashProgress(msg){ const old=$('#progressText').textContent; $('#progressText').textContent=msg; setTimeout(()=>updateProgress(),1200); }
+function grade(){
+  const v=getVariant(); const t=v.tasks; const a=collectAnswers(); const rows=[]; let total=0;
+  function add(n,score,max,correct,user){ total+=score; rows.push({n,score,max,correct,user}); const fb=$(`#fb${n}`); if(fb){fb.innerHTML = score===max ? `<span class="correct">Верно: ${score}/${max}</span>` : `<span class="wrong">${score}/${max}</span>. Эталон: <b>${escapeHtml(correct)}</b>`;}}
+  add(1, normalize(a.q1)===normalize(t[0].answer)?1:0, 1, t[0].answer, a.q1);
+  add(2, a.q2===t[1].answer?1:0, 1, t[1].answer, a.q2);
+  add(3, normalize(a.q3)===normalize(t[2].answer)?1:0, 1, t[2].answer, a.q3);
+  add(4, normalize(a.q4)===normalize(t[3].answer)?1:0, 1, t[3].answer, a.q4);
+  add(5, normalize(a.q5)===normalize(t[4].answer)?1:0, 1, t[4].answer, a.q5);
+  add(6, a.q6===t[5].answer?1:0, 1, t[5].answer, a.q6);
+  add(7, normalize(a.q7)===normalize(t[6].answer)?1:0, 1, t[6].answer, a.q7);
+  add(8, normalize(a.q8)===normalize(t[7].answer)?1:0, 1, t[7].answer, a.q8);
+  add(9, a.q9===t[8].answer?1:0, 1, t[8].answer, a.q9);
+  const c10=t[9].conditions; let s10=0; if(a.q10_1===c10[0]) s10++; if(a.q10_2===c10[1]) s10++; if(a.q10_3===c10[2]) s10++; add(10,s10,3,c10.join(' · '),[a.q10_1,a.q10_2,a.q10_3].join(' · '));
+  let s11=0; if(normalize(a.q11a)===normalize(t[10].answerA)) s11++; if(normalizeCode(a.q11b1)===normalizeCode(t[10].corrInit)) s11++; if(normalizeCode(a.q11b2)===normalizeCode(t[10].corrAdd)) s11++; add(11,s11,3,`А: ${t[10].answerA}; Б: ${t[10].corrInit}; ${t[10].corrAdd}`, `А: ${a.q11a}; Б: ${a.q11b1}; ${a.q11b2}`);
+  return {total,rows};
+}
+function markByScore(total){
+  if(total>=13) return '5';
+  if(total>=10) return '4';
+  if(total>=7) return '3';
+  return '2';
+}
+function check(){
+  saveAnswers();
+  const {total,rows}=grade();
+  const res=$('#result');
+  res.className='result show '+(total>=10?'good':'bad');
+  res.innerHTML=`<h2 style="margin:0 0 8px">Результат: ${total} из 15</h2><p style="margin:0">Ориентировочная отметка: <b>${markByScore(total)}</b></p><table class="report-table"><thead><tr><th>Задание</th><th>Балл</th><th>Ваш ответ</th><th>Эталон</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.n}</td><td><b>${r.score}/${r.max}</b></td><td>${escapeHtml(r.user||'—')}</td><td>${escapeHtml(r.correct)}</td></tr>`).join('')}</tbody></table>`;
+  document.querySelectorAll('.answer-key').forEach(el=>el.classList.add('show'));
+  keysVisible=true; $('#toggleKeysBtn').textContent='Скрыть эталоны';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+init();
+</script>
+</body>
+</html>
